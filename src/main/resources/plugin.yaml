@@ -16,5 +16,5 @@ spec:
   displayName: "互動式清單"
   description: "在編輯器加入「互動式清單」區塊，讀者可逐項打勾（自動記住進度）、匯出或列印「我的清單」，適合申辦文件、備審資料準備等文章。"
   license:
-    - name: "MIT"
+    - name: "GPL-3.0"
       url: "https://github.com/dogbone0714/halo-checklist/blob/main/LICENSE"

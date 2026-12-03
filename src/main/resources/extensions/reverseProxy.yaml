@@ -1,0 +1,10 @@
+# 公開 resources/static 目錄，前台才能透過
+# /plugins/halo-checklist/assets/static/checklist.{js,css} 載入資源
+apiVersion: plugin.halo.run/v1alpha1
+kind: ReverseProxy
+metadata:
+  name: reverse-proxy-halo-checklist
+rules:
+  - path: /static/**
+    file:
+      directory: static

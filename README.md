@@ -58,4 +58,4 @@ cd ui && pnpm install && pnpm build && cd ..
 
 ## License
 
-MIT
+[GPL-3.0](LICENSE)
