@@ -1,0 +1,20 @@
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  name: halo-checklist
+spec:
+  enabled: true
+  version: ${version}
+  requires: ">=2.21.0"
+  author:
+    name: dogbone0714
+    website: https://github.com/dogbone0714
+  logo: logo.svg
+  homepage: https://github.com/dogbone0714/halo-checklist
+  repo: https://github.com/dogbone0714/halo-checklist
+  issues: https://github.com/dogbone0714/halo-checklist/issues
+  displayName: "互動式清單"
+  description: "在編輯器加入「互動式清單」區塊，讀者可逐項打勾（自動記住進度）、匯出或列印「我的清單」，適合申辦文件、備審資料準備等文章。"
+  license:
+    - name: "MIT"
+      url: "https://github.com/dogbone0714/halo-checklist/blob/main/LICENSE"

@@ -1,0 +1,16 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# UI
+ui/node_modules/
+ui/dist/
+# UI 建置產物（由 ui 專案產生）
+src/main/resources/console/

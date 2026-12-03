@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'run.halo.plugin.devtools' version '0.6.1'
+}
+
+group = 'io.github.dogbone0714'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform('run.halo.tools.platform:plugin:2.21.0')
+    compileOnly 'run.halo.app:api'
+
+    testImplementation 'run.halo.app:api'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+test {
+    useJUnitPlatform()
+}
+
+processResources {
+    // 將 gradle.properties 的版本號寫入 plugin.yaml
+    filesMatching('plugin.yaml') {
+        expand(version: project.version)
+    }
+}
+
+halo {
+    version = '2.21'
+}
