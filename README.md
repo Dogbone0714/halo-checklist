@@ -28,7 +28,24 @@ Halo 2.x 插件：在文章編輯器加入「互動式清單」區塊，讓讀�
 2. Halo 後台 → 插件 → 安裝 → 上傳 jar，並啟用
 3. 編輯文章時，於工具箱或 `/` 選單選擇「互動式清單」
 
-需求：Halo **2.21.0** 以上。
+需求：Halo **2.21.0** 以上（已驗證 2.28.1）。
+
+## MCP 工具（讓 Claude 等 AI 呼叫）
+
+搭配 Halo 官方 [MCP Server](https://github.com/halo-dev/plugin-mcp-server) 插件 1.3.0 以上（Halo 2.28 已內建），本插件會自動提供以下工具。未安裝或停用 MCP Server 時，其他功能不受影響。
+
+| 對外工具名稱 | 用途 | 類型 |
+| --- | --- | --- |
+| `halo-checklist__build_checklist` | 由標題與項目產生清單 HTML（不會修改文章） | 唯讀 |
+| `halo-checklist__get_post_checklists` | 讀取某篇文章中的所有清單 | 唯讀 |
+
+清單由 AI 用內建的 `halo_create_post`／`halo_update_post` 寫入文章，寫入後仍可在編輯器中直接編輯。
+
+設定方式：Halo 後台 → **工具 → MCP 服務** → 編輯存取金鑰，勾選上面的工具並儲存。新工具**不會**自動加入既有金鑰（允許全部工具的金鑰除外）。
+
+同一把金鑰勾選的工具都在同一個 MCP 端點上，AI 可以把多個插件的工具串起來用，例如：
+
+> 「幫我寫一篇公司登記教學，最後加上互動式清單。」→ `build_checklist` 產生清單 → 內建的 `halo_create_post` 建立文章
 
 ## 開發
 
@@ -50,6 +67,8 @@ cd ui && pnpm install && pnpm build && cd ..
 | `src/main/resources/static/checklist.js` | 前台互動腳本（打勾、進度、匯出、列印） |
 | `src/main/resources/static/checklist.css` | 前台樣式 |
 | `src/main/java/.../ChecklistHeadProcessor.java` | 在主題頁面 `<head>` 注入上述 CSS / JS |
+| `src/main/java/.../Checklist.java` | 清單 HTML 的產生與解析（結構需與編輯器節點一致） |
+| `src/main/java/.../mcp` | MCP 工具 |
 
 ## 發佈
 

@@ -222,13 +222,13 @@ function stop(e: Event) {
 <style scoped>
 .hc-editor {
   margin: 0.75em 0;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--ui-color-border, #e5e7eb);
   border-radius: 8px;
-  background: #fafafa;
+  background: var(--ui-color-surface-subtle, #fafafa);
   overflow: hidden;
 }
 .hc-editor--selected {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--ui-color-info, #2563eb);
   outline-offset: 1px;
 }
 .hc-editor__header {
@@ -237,10 +237,10 @@ function stop(e: Event) {
   justify-content: space-between;
   gap: 8px;
   padding: 6px 10px;
-  border-bottom: 1px solid #e5e7eb;
-  background: #f3f4f6;
+  border-bottom: 1px solid var(--ui-color-border, #e5e7eb);
+  background: var(--ui-color-surface-muted, #f3f4f6);
   font-size: 12px;
-  color: #4b5563;
+  color: var(--ui-color-foreground-secondary, #4b5563);
 }
 .hc-editor__badge {
   display: inline-flex;
@@ -253,15 +253,16 @@ function stop(e: Event) {
   gap: 6px;
 }
 .hc-editor__btn {
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--ui-color-border-strong, #d1d5db);
   border-radius: 4px;
-  background: #fff;
+  background: var(--ui-color-surface, #fff);
+  color: inherit;
   padding: 2px 8px;
   font-size: 12px;
   cursor: pointer;
 }
 .hc-editor__btn:hover {
-  background: #f9fafb;
+  background: var(--ui-color-surface-muted, #f9fafb);
 }
 .hc-editor__body {
   padding: 10px 12px 12px;
@@ -281,10 +282,10 @@ function stop(e: Event) {
 .hc-editor input:hover,
 .hc-editor input:focus,
 .hc-editor textarea {
-  border-color: #d1d5db;
-  background: #fff;
+  border-color: var(--ui-color-border-strong, #d1d5db);
+  background: var(--ui-color-surface, #fff);
 }
-.hc-editor__title {
+.hc-editor .hc-editor__title {
   font-weight: 700;
   font-size: 1.05em;
   margin-bottom: 6px;
@@ -305,21 +306,24 @@ function stop(e: Event) {
 .hc-editor__item::marker {
   content: none;
 }
-.hc-editor__box {
+.hc-editor .hc-editor__box {
   flex: none;
   width: 16px;
   height: 16px;
-  margin-top: 7px;
-  border: 2px solid #9ca3af;
+  /* 與單行輸入框置中對齊：(行高 + 上下 padding 與邊框 10px - 方框 16px) / 2。
+     不用 margin：Halo 2.28 的內容樣式會把它重設為 0 */
+  position: relative;
+  top: calc((1lh - 6px) / 2);
+  border: 2px solid var(--ui-color-foreground-subtle, #9ca3af);
   border-radius: 4px;
 }
 .hc-editor__fields {
   flex: 1;
   min-width: 0;
 }
-.hc-editor__note {
+.hc-editor .hc-editor__note {
   font-size: 0.85em;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
 }
 .hc-editor__item-actions {
   display: flex;
@@ -336,10 +340,10 @@ function stop(e: Event) {
   cursor: pointer;
   padding: 2px 5px;
   border-radius: 4px;
-  color: #4b5563;
+  color: var(--ui-color-foreground-secondary, #4b5563);
 }
 .hc-editor__item-actions button:hover:not(:disabled) {
-  background: #e5e7eb;
+  background: var(--ui-color-surface-hover, #e5e7eb);
 }
 .hc-editor__item-actions button:disabled {
   opacity: 0.3;
@@ -347,16 +351,16 @@ function stop(e: Event) {
 }
 .hc-editor__add {
   margin-top: 6px;
-  border: 1px dashed #d1d5db;
+  border: 1px dashed var(--ui-color-border-strong, #d1d5db);
   border-radius: 6px;
   background: transparent;
   width: 100%;
   padding: 6px;
-  color: #2563eb;
+  color: var(--ui-color-info, #2563eb);
   cursor: pointer;
 }
 .hc-editor__add:hover {
-  background: #eff6ff;
+  background: var(--ui-color-info-soft, #eff6ff);
 }
 .hc-editor__bulk {
   resize: vertical;
@@ -365,6 +369,6 @@ function stop(e: Event) {
 .hc-editor__hint {
   margin: 4px 0 0;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--ui-color-foreground-muted, #6b7280);
 }
 </style>
